@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MilkHouse | Cửa hàng sữa trực tuyến</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/base.js"></script>
+    <script defer src="js/index.js"></script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#content">Bỏ qua điều hướng</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MilkHouse">
+        <span class="brand-mark">M</span>
+        <span>MilkHouse</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Mở menu"><span></span></button>
+      <nav class="main-nav" data-main-nav aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="orders.html">Đơn hàng</a>
+        <a href="admin-dashboard.html" data-admin-only hidden>Admin</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="auth.html" data-auth-link>Đăng nhập</a>
+        <a class="btn btn-primary cart-link" href="cart.html">Giỏ <span class="cart-count" data-cart-count>0</span></a>
+      </div>
+    </header>
+
+    <main id="content" class="page-main">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <p class="section-kicker">Sữa chính hãng giao tận nhà</p>
+            <h1>MilkHouse</h1>
+            <p>
+              Dinh dưỡng trọn vẹn cho cả gia đình
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-large" href="products.html">Mua ngay</a>
+              <a class="btn btn-light btn-large" href="auth.html" data-guest-only>Đăng ký tài khoản</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="hero-stats" aria-label="Điểm nổi bật">
+          <div class="stat-block">
+            <strong>12</strong>
+            <span>Tổng sản phẩm</span>
+          </div>
+          <div class="stat-block">
+            <strong>24h</strong>
+            <span>Xử lý đơn nhanh trong ngày</span>
+          </div>
+          <div class="stat-block">
+            <strong>0đ</strong>
+            <span>Miễn phí giao từ 250.000đ</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section compact">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Danh mục</span>
+              <h2>Mua theo nhu cầu</h2>
+            </div>
+            <a class="btn btn-ghost" href="products.html">Xem tất cả</a>
+          </div>
+          <div class="category-grid" data-category-tiles></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Nổi bật</span>
+              <h2>Sản phẩm bán chạy</h2>
+            </div>
+            <a class="btn btn-primary" href="products.html">Đi tới cửa hàng</a>
+          </div>
+          <div class="product-grid" data-featured-products></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

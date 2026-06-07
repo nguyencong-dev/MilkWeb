@@ -1,0 +1,133 @@
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.cart-list {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+
+.cart-layout > aside {
+  position: sticky;
+  top: 96px;
+}
+
+.cart-layout.is-empty {
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+}
+
+.cart-layout.is-empty .cart-list {
+  width: 100%;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 112px 120px 44px;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cart-item img {
+  width: 112px;
+  aspect-ratio: 1.1;
+  border-radius: var(--radius);
+  object-fit: contain;
+  padding: 8px;
+  background: var(--surface-soft);
+}
+
+.cart-info h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.cart-info p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.line-total {
+  text-align: right;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  background: #fff;
+  font-weight: 750;
+  line-height: 1.1;
+  text-align: center;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+}
+
+.icon-btn.danger {
+  color: var(--danger);
+}
+
+@media (max-width: 1080px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-layout > aside {
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .cart-item {
+    grid-template-columns: 92px 1fr 44px;
+  }
+
+  .cart-item img {
+    width: 92px;
+  }
+
+  .cart-item .qty-control,
+  .cart-item .line-total {
+    grid-column: 2 / -1;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 620px) {
+  .cart-item {
+    grid-template-columns: 76px minmax(0, 1fr) 42px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .cart-item img {
+    width: 76px;
+  }
+}

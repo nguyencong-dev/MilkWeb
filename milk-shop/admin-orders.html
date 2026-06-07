@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý đơn hàng | MilkHouse Admin</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin-orders.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/base.js"></script>
+    <script defer src="js/admin-orders.js"></script>
+  </head>
+  <body class="admin-body" data-page="admin-orders" data-role-required="admin" data-admin-protected="true">
+    <header class="admin-header">
+      <a class="brand" href="admin-dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MilkHouse Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">Website</a>
+        <button class="btn btn-primary" type="button" data-admin-logout>Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-profile">
+          <strong>Quản trị viên</strong>
+          <span>Role admin</span>
+        </div>
+        <nav class="admin-menu" aria-label="Menu admin">
+          <a href="admin-dashboard.html">Dashboard</a>
+          <a href="admin-products.html">Sản phẩm</a>
+          <a href="admin-orders.html">Đơn hàng</a>
+          <a href="admin-users.html">Người dùng</a>
+          <a href="admin-reports.html">Báo cáo</a>
+        </nav>
+      </aside>
+
+      <section class="admin-content">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Order management</span>
+            <h1>Quản lý đơn hàng</h1>
+            <p>Xem danh sách đơn hàng, lọc theo trạng thái và cập nhật tiến trình xử lý/giao hàng.</p>
+          </div>
+        </div>
+
+        <section class="table-panel">
+          <div class="panel-head">
+            <h2>Danh sách đơn hàng</h2>
+            <div class="panel-actions">
+              <input id="adminOrderSearch" type="search" placeholder="Tìm mã đơn, khách hàng">
+              <select id="adminOrderStatus">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Đang xử lý">Đang xử lý</option>
+                <option value="Đã thanh toán">Đã thanh toán</option>
+                <option value="Đã giao">Đã giao</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>Ngày đặt</th>
+                  <th>Số lượng</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody data-admin-orders></tbody>
+            </table>
+          </div>
+          <div data-admin-order-pagination></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

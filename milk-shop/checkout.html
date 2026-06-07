@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thanh toán | MilkHouse</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/base.js"></script>
+    <script defer src="js/checkout.js"></script>
+  </head>
+  <body data-page="checkout" data-role-required="customer">
+    <a class="skip-link" href="#content">Bỏ qua điều hướng</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MilkHouse">
+        <span class="brand-mark">M</span>
+        <span>MilkHouse</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Mở menu"><span></span></button>
+      <nav class="main-nav" data-main-nav aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="orders.html">Đơn hàng</a>
+        <a href="admin-dashboard.html" data-admin-only hidden>Admin</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="auth.html" data-auth-link>Đăng nhập</a>
+        <a class="btn btn-primary cart-link" href="cart.html">Giỏ <span class="cart-count" data-cart-count>0</span></a>
+      </div>
+    </header>
+
+    <main id="content" class="page-main">
+      <section class="section compact">
+        <div class="container">
+          <div class="section-header">
+            <div class="page-title">
+              <span class="section-kicker">Online payment</span>
+              <h1>Thanh toán đơn hàng</h1>
+              <p>Mô phỏng thanh toán Visa/MasterCard hoặc thanh toán khi nhận hàng, đồng thời lưu lịch sử mua.</p>
+            </div>
+          </div>
+
+          <div data-checkout-host>
+            <div class="checkout-layout">
+              <form id="checkoutForm" class="form-panel">
+                <h2>Thông tin giao hàng</h2>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Họ tên</span>
+                    <input id="checkoutName" name="name" type="text" required>
+                  </label>
+                  <label class="field">
+                    <span>Số điện thoại</span>
+                    <input id="checkoutPhone" name="phone" type="tel" required>
+                  </label>
+                  <label class="field full">
+                    <span>Địa chỉ nhận hàng</span>
+                    <textarea id="checkoutAddress" name="address" required></textarea>
+                  </label>
+                </div>
+
+                <h2>Phương thức thanh toán</h2>
+                <div class="payment-grid">
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Visa/MasterCard" checked>
+                    <span>Visa/MasterCard</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="COD">
+                    <span>Thanh toán khi nhận hàng</span>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field" data-card-field>
+                    <span>Số thẻ</span>
+                    <input name="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111">
+                  </label>
+                  <label class="field" data-card-field>
+                    <span>Ngày hết hạn</span>
+                    <input name="cardExpiry" placeholder="12/28">
+                  </label>
+                  <label class="field" data-card-field>
+                    <span>CVV</span>
+                    <input name="cardCvv" inputmode="numeric" placeholder="123">
+                  </label>
+                </div>
+
+                <div class="inline-actions">
+                  <button class="btn btn-primary btn-large" type="submit">Đặt hàng</button>
+                  <a class="btn btn-ghost btn-large" href="cart.html">Quay lại giỏ</a>
+                </div>
+              </form>
+
+              <aside data-checkout-summary></aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

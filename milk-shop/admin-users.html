@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý người dùng | MilkHouse Admin</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin-users.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/base.js"></script>
+    <script defer src="js/admin-users.js"></script>
+  </head>
+  <body class="admin-body" data-page="admin-users" data-role-required="admin" data-admin-protected="true">
+    <header class="admin-header">
+      <a class="brand" href="admin-dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MilkHouse Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">Website</a>
+        <button class="btn btn-primary" type="button" data-admin-logout>Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-profile">
+          <strong>Quản trị viên</strong>
+          <span>Role admin</span>
+        </div>
+        <nav class="admin-menu" aria-label="Menu admin">
+          <a href="admin-dashboard.html">Dashboard</a>
+          <a href="admin-products.html">Sản phẩm</a>
+          <a href="admin-orders.html">Đơn hàng</a>
+          <a href="admin-users.html">Người dùng</a>
+          <a href="admin-reports.html">Báo cáo</a>
+        </nav>
+      </aside>
+
+      <section class="admin-content">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">User management</span>
+            <h1>Quản lý người dùng</h1>
+            <p>Xem danh sách khách hàng, số đơn đã mua và khóa/mở tài khoản khi cần.</p>
+          </div>
+        </div>
+
+        <section class="table-panel">
+          <div class="panel-head">
+            <h2>Danh sách khách hàng</h2>
+            <div class="panel-actions">
+              <input id="adminUserSearch" type="search" placeholder="Tìm tên, email, số điện thoại">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Khách hàng</th>
+                  <th>Số điện thoại</th>
+                  <th>Địa chỉ</th>
+                  <th>Vai trò</th>
+                  <th>Đơn hàng</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody data-admin-users></tbody>
+            </table>
+          </div>
+          <div data-admin-user-pagination></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Báo cáo doanh thu | MilkHouse Admin</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin-reports.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/base.js"></script>
+    <script defer src="js/admin-reports.js"></script>
+  </head>
+  <body class="admin-body" data-page="admin-reports" data-role-required="admin" data-admin-protected="true">
+    <header class="admin-header">
+      <a class="brand" href="admin-dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MilkHouse Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">Website</a>
+        <button class="btn btn-primary" type="button" data-admin-logout>Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-profile">
+          <strong>Quản trị viên</strong>
+          <span>Role admin</span>
+        </div>
+        <nav class="admin-menu" aria-label="Menu admin">
+          <a href="admin-dashboard.html">Dashboard</a>
+          <a href="admin-products.html">Sản phẩm</a>
+          <a href="admin-orders.html">Đơn hàng</a>
+          <a href="admin-users.html">Người dùng</a>
+          <a href="admin-reports.html">Báo cáo</a>
+        </nav>
+      </aside>
+
+      <section class="admin-content">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Reports</span>
+            <h1>Báo cáo doanh thu</h1>
+            <p>Thống kê doanh thu theo ngày/tháng, giá trị đơn trung bình và sản phẩm bán chạy.</p>
+          </div>
+          <div class="report-controls">
+            <select id="reportMode">
+              <option value="day">Theo ngày trong tháng</option>
+              <option value="month">Theo tháng trong năm</option>
+            </select>
+            <input id="reportMonth" type="month">
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span>Tổng doanh thu</span>
+            <strong data-report-revenue>0đ</strong>
+          </article>
+          <article class="metric-card">
+            <span>Đơn hợp lệ</span>
+            <strong data-report-order-count>0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Giá trị trung bình</span>
+            <strong data-report-average>0đ</strong>
+          </article>
+          <article class="metric-card">
+            <span>Ngày hiện tại</span>
+            <strong data-report-date>--</strong>
+          </article>
+        </div>
+
+        <div class="report-layout">
+          <section class="chart-panel">
+            <div class="panel-head">
+              <h2>Biểu đồ doanh thu</h2>
+            </div>
+            <div class="bar-list" data-report-chart></div>
+          </section>
+
+          <section class="chart-panel">
+            <div class="panel-head">
+              <h2>Sản phẩm bán chạy</h2>
+            </div>
+            <ul class="list-panel" data-report-sellers></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

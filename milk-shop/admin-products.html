@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý sản phẩm | MilkHouse Admin</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin-products.css">
+    <script defer src="js/data.js"></script>
+    <script defer src="js/base.js"></script>
+    <script defer src="js/admin-products.js"></script>
+  </head>
+  <body class="admin-body" data-page="admin-products" data-role-required="admin" data-admin-protected="true">
+    <header class="admin-header">
+      <a class="brand" href="admin-dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MilkHouse Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">Website</a>
+        <button class="btn btn-primary" type="button" data-admin-logout>Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-profile">
+          <strong>Quản trị viên</strong>
+          <span>Role admin</span>
+        </div>
+        <nav class="admin-menu" aria-label="Menu admin">
+          <a href="admin-dashboard.html">Dashboard</a>
+          <a href="admin-products.html">Sản phẩm</a>
+          <a href="admin-orders.html">Đơn hàng</a>
+          <a href="admin-users.html">Người dùng</a>
+          <a href="admin-reports.html">Báo cáo</a>
+        </nav>
+      </aside>
+
+      <section class="admin-content">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Product management</span>
+            <h1>Quản lý sản phẩm</h1>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <section class="form-panel">
+            <h2 data-form-title>Thêm sản phẩm</h2>
+            <form id="adminProductForm" class="admin-form">
+              <input id="productId" name="id" type="hidden">
+              <label class="field">
+                <span>Tên sản phẩm</span>
+                <input id="adminProductName" name="name" type="text" required>
+              </label>
+              <label class="field">
+                <span>Thương hiệu</span>
+                <input id="adminProductBrand" name="brand" type="text" required>
+              </label>
+              <label class="field">
+                <span>Danh mục</span>
+                <select id="adminProductCategory" name="category" required></select>
+              </label>
+              <label class="field">
+                <span>Ảnh sản phẩm</span>
+                <input id="adminProductImage" name="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
+              </label>
+              <div class="product-image-upload">
+                <img id="adminProductImagePreview" alt="Ảnh xem trước sản phẩm" hidden>
+                <span data-image-placeholder>Chưa chọn ảnh</span>
+                <button class="btn btn-ghost" type="button" data-image-clear>Bỏ ảnh</button>
+              </div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Giá bán</span>
+                  <input id="adminProductPrice" name="price" type="number" min="1000" step="500" required>
+                </label>
+                <label class="field">
+                  <span>Giá gốc</span>
+                  <input id="adminProductOldPrice" name="oldPrice" type="number" min="0" step="500">
+                </label>
+              </div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Tồn kho</span>
+                  <input id="adminProductStock" name="stock" type="number" min="0" required>
+                </label>
+                <label class="field">
+                  <span>Nhãn</span>
+                  <input id="adminProductBadge" name="badge" type="text" placeholder="Bán chạy">
+                </label>
+              </div>
+              <label class="field">
+                <span>Dinh dưỡng</span>
+                <input id="adminProductNutrition" name="nutrition" type="text">
+              </label>
+              <label class="field">
+                <span>Mô tả</span>
+                <textarea id="adminProductDescription" name="description" required></textarea>
+              </label>
+              <div class="inline-actions">
+                <button class="btn btn-primary" type="submit">Lưu sản phẩm</button>
+                <button class="btn btn-ghost" type="button" data-product-reset>Làm mới form</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="table-panel">
+            <div class="panel-head">
+              <h2>Danh sách sản phẩm</h2>
+              <div class="panel-actions">
+                <input id="adminProductSearch" type="search" placeholder="Tìm sản phẩm">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá</th>
+                    <th>Tồn</th>
+                    <th>Đã bán</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-products></tbody>
+              </table>
+            </div>
+            <div data-admin-product-pagination></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

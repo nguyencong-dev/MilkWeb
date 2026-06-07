@@ -1,0 +1,9 @@
+.admin-grid.wide {
+  grid-template-columns: 1fr 420px;
+}
+
+@media (max-width: 1080px) {
+  .admin-grid.wide {
+    grid-template-columns: 1fr;
+  }
+}

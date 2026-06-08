@@ -6,8 +6,8 @@
     <title>Danh mục sản phẩm | MilkHouse</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/products.css">
-    <script defer src="js/data.js"></script>
-    <script defer src="js/base.js"></script>
+    <script defer src="js/data.js?v=8"></script>
+    <script defer src="js/base.js?v=8"></script>
     <script defer src="js/products.js"></script>
   </head>
   <body data-page="products">
@@ -15,7 +15,7 @@
     <div class="pull-hint" data-pull-hint>Kéo để làm mới</div>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="MilkHouse">
-        <span class="brand-mark">M</span>
+        <img class="brand-logo" src="assets/logo.jpg" alt="" aria-hidden="true">
         <span>MilkHouse</span>
       </a>
       <button class="menu-toggle" type="button" data-menu-toggle aria-label="Mở menu"><span></span></button>
@@ -47,10 +47,10 @@
             <select id="categoryFilter" aria-label="Lọc danh mục"></select>
             <select id="priceFilter" aria-label="Lọc theo giá">
               <option value="">Tất cả mức giá</option>
-              <option value="under-20000">Dưới 20.000đ</option>
-              <option value="20000-60000">20.000đ - 60.000đ</option>
+              <option value="under-10000">Dưới 10.000đ</option>
+              <option value="10000-30000">10.000đ - 30.000đ</option>
+              <option value="30000-60000">30.000đ - 60.000đ</option>
               <option value="over-60000">Trên 60.000đ</option>
-              <option value="over-300000">Trên 300.000đ</option>
             </select>
             <select id="sortFilter" aria-label="Sắp xếp">
               <option value="popular">Bán chạy</option>

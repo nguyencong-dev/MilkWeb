@@ -4,7 +4,7 @@
   const STORE_KEY = "milkhouse.store.v1";
   const SESSION_KEY = "milkhouse.session.v1";
   const ADMIN_SESSION_KEY = "milkhouse.admin.session.v1";
-  const DATA_VERSION = 5;
+  const DATA_VERSION = 8;
   const PAGE_SIZE = 8;
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -648,10 +648,10 @@
       const price = Number(product.price);
       const matchesPrice =
         !options.price ||
-        (options.price === "under-20000" && price < 20000) ||
-        (options.price === "20000-60000" && price >= 20000 && price <= 60000) ||
-        (options.price === "over-60000" && price > 60000) ||
-        (options.price === "over-300000" && price > 300000);
+        (options.price === "under-10000" && price < 10000) ||
+        (options.price === "10000-30000" && price >= 10000 && price <= 30000) ||
+        (options.price === "30000-60000" && price > 30000 && price <= 60000) ||
+        (options.price === "over-60000" && price > 60000);
       return matchesQuery && matchesCategory && matchesPrice;
     });
 

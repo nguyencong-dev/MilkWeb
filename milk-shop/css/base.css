@@ -124,6 +124,17 @@ button:disabled {
   font-weight: 900;
 }
 
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid rgba(217, 228, 223, 0.9);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(15, 35, 30, 0.1);
+}
+
 .menu-toggle {
   display: none;
   width: 42px;
@@ -1051,6 +1062,10 @@ td small {
 @media (max-width: 620px) {
   .container {
     width: min(100% - 24px, 1180px);
+  }
+
+  .brand > span {
+    display: none;
   }
 
   .section {

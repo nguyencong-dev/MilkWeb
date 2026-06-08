@@ -75,7 +75,7 @@
     const items = getCartItems(state);
     if (!items.length) {
       layout?.classList.add("is-empty");
-      host.innerHTML = emptyState("Giỏ hàng đang trống", "Bạn có thể thêm sữa tươi, sữa bột, sữa chua hoặc combo gia đình.", "products.html", "Mua sắm ngay", false);
+      host.innerHTML = emptyState("Giỏ hàng đang trống", "Bạn có thể thêm sữa hộp, sữa tươi hoặc sữa hạt.", "products.html", "Mua sắm ngay", false);
       summary.innerHTML = "";
       updateShell();
       return;

@@ -1,9 +1,153 @@
-.admin-grid.wide {
-  grid-template-columns: 1fr 420px;
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-column {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.correlation-panel {
+  min-width: 0;
+}
+
+.correlation-panel .panel-head {
+  align-items: flex-start;
+}
+
+.report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-controls select,
+.report-controls input {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  background: #fff;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  padding: 14px 18px 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.chart-legend i {
+  display: inline-block;
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.legend-revenue {
+  background: #75b798;
+}
+
+.legend-orders {
+  height: 3px !important;
+  background: #ed8b45;
+}
+
+.correlation-chart {
+  overflow-x: auto;
+  padding: 8px 12px 14px;
+}
+
+.correlation-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.seller-list li {
+  align-items: flex-start;
+}
+
+.seller-list span {
+  line-height: 1.45;
+}
+
+.seller-list strong {
+  flex: 0 0 auto;
+  min-width: 54px;
+  color: var(--green-dark);
+  text-align: right;
+}
+
+.dashboard-column .table-panel,
+.dashboard-column .chart-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(23, 54, 44, 0.07);
+}
+
+.correlation-chart .grid-line {
+  stroke: #e7eeeb;
+  stroke-width: 1;
+}
+
+.correlation-chart .revenue-bar {
+  fill: #75b798;
+  opacity: 0.86;
+}
+
+.correlation-chart .order-line {
+  fill: none;
+  stroke: #ed8b45;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.correlation-chart .order-point {
+  fill: #fff;
+  stroke: #ed8b45;
+  stroke-width: 2.5;
+}
+
+.correlation-chart text {
+  fill: #66756f;
+  font: 12px system-ui, sans-serif;
+}
+
+.stock-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: var(--danger);
 }
 
 @media (max-width: 1080px) {
-  .admin-grid.wide {
+  .dashboard-columns {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .report-controls,
+  .report-controls select,
+  .report-controls input {
+    width: 100%;
   }
 }

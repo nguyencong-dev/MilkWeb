@@ -766,6 +766,76 @@
       .join("");
   }
 
+  function iconSVG(name, className = "") {
+    const paths = {
+      "arrow-up": '<path d="m18 15-6-6-6 6"/>',
+      banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+      "credit-card": '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
+      facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.2l.8-4H14V7a1 1 0 0 1 1-1h3z"/>',
+      instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+      "map-pin": '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+      tiktok: '<path d="M9 12a4 4 0 1 0 4 4V3c1 3 3 5 6 5"/>',
+      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      "shopping-cart": '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57L22 7H5.12"/>',
+    };
+    return `<svg class="ui-icon ${escapeHTML(className)}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ""}</svg>`;
+  }
+
+  function installIcons(root = document) {
+    $$("[data-icon]", root).forEach((node) => {
+      node.outerHTML = iconSVG(node.dataset.icon, node.className);
+    });
+  }
+
+  function installCustomerShell() {
+    if (document.body.classList.contains("admin-body")) return;
+
+    $$(".cart-link").forEach((link) => {
+      if (!link.querySelector(".ui-icon")) link.insertAdjacentHTML("afterbegin", iconSVG("shopping-cart"));
+    });
+
+    if (!$(".site-footer")) {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+          <footer class="site-footer">
+            <div class="container footer-grid">
+              <section class="footer-brand">
+                <a class="footer-logo" href="index.html" aria-label="MilkHouse">
+                  <img src="assets/logo.jpg" alt="">
+                  <strong>MilkHouse</strong>
+                </a>
+                <p>Sữa hộp, sữa tươi và sữa hạt chất lượng cho mỗi ngày.</p>
+                <div class="social-links" aria-label="Mạng xã hội">
+                  <a href="https://www.facebook.com/mi.nga.56211" target="_blank" rel="noopener noreferrer" aria-label="Facebook">${iconSVG("facebook")}</a>
+                  <a href="https://www.instagram.com/anhthu024" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${iconSVG("instagram")}</a>
+                  <a href="https://www.tiktok.com/@thuwthuw.0204?_r=1&_t=ZS-95AdkNzihSH" target="_blank" rel="noopener noreferrer" aria-label="TikTok">${iconSVG("tiktok")}</a>
+                </div>
+              </section>
+              <section class="footer-column">
+                <h2>Liên hệ</h2>
+                <a href="tel:0933892090">${iconSVG("phone")}<span>0933892090</span></a>
+                <p>${iconSVG("map-pin")}<span>716A Trần Hưng Đạo, Phường Chợ Quán, TP.HCM</span></p>
+              </section>
+              <section class="footer-column">
+                <h2>Danh mục</h2>
+                <a href="products.html">Sữa tươi</a>
+                <a href="products.html">Sữa hộp</a>
+                <a href="products.html">Sữa hạt</a>
+              </section>
+            </div>
+            <div class="footer-bottom">
+              <span>© 2026 MilkHouse. All rights reserved.</span>
+              <button class="footer-top" type="button" data-scroll-top aria-label="Lên đầu trang">${iconSVG("arrow-up")}</button>
+            </div>
+          </footer>
+        `,
+      );
+    }
+
+    installIcons();
+  }
+
   function setupNavigation() {
     const current = window.location.pathname.split("/").pop() || "index.html";
     $$("a[href]").forEach((link) => {
@@ -790,6 +860,9 @@
       if (menuButton) {
         const nav = $("[data-main-nav]");
         if (nav) nav.classList.toggle("is-open");
+      }
+      if (event.target.closest("[data-scroll-top]")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
   }
@@ -856,10 +929,13 @@
     bestSellers,
     renderMetric,
     renderBarList,
+    iconSVG,
+    installIcons,
   });
 
   document.addEventListener("DOMContentLoaded", () => {
     getState();
+    installCustomerShell();
     setupNavigation();
     setupGlobalActions();
     updateShell();

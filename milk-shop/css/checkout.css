@@ -34,6 +34,10 @@
   font-weight: 780;
 }
 
+.payment-option .ui-icon {
+  color: var(--green-dark);
+}
+
 @media (max-width: 1080px) {
   .checkout-layout {
     grid-template-columns: 1fr;

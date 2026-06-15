@@ -63,6 +63,7 @@
     bestSellers,
     renderMetric,
     renderBarList,
+    installIcons,
   } = window.MilkShop;
 
   function renderCartPage() {
@@ -111,10 +112,11 @@
         <div><span>Tạm tính</span><strong>${formatMoney(subtotal)}</strong></div>
         <div><span>Phí giao hàng</span><strong>${shipping ? formatMoney(shipping) : "Miễn phí"}</strong></div>
         <div class="summary-total"><span>Thanh toán</span><strong>${formatMoney(subtotal + shipping)}</strong></div>
-        <a class="btn btn-primary btn-block" href="checkout.html">Thanh toán</a>
-        <a class="btn btn-ghost btn-block" href="products.html">Tiếp tục mua</a>
+        <a class="btn btn-primary btn-block" href="checkout.html"><span data-icon="credit-card"></span>Thanh toán</a>
+        <a class="btn btn-ghost btn-block" href="products.html"><span data-icon="shopping-cart"></span>Tiếp tục mua</a>
       </div>
     `;
+    installIcons(summary);
     updateShell();
   }
 

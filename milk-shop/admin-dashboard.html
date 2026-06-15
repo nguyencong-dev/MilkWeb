@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin dashboard | MilkHouse</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/admin-dashboard.css">
+    <link rel="stylesheet" href="css/base.css?v=9">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=3">
     <script defer src="js/data.js?v=8"></script>
-    <script defer src="js/base.js?v=8"></script>
-    <script defer src="js/admin-dashboard.js"></script>
+    <script defer src="js/base.js?v=9"></script>
+    <script defer src="js/admin-dashboard.js?v=2"></script>
   </head>
   <body class="admin-body" data-page="admin-dashboard" data-role-required="admin" data-admin-protected="true">
     <header class="admin-header">
@@ -26,14 +26,12 @@
       <aside class="admin-sidebar">
         <div class="admin-profile">
           <strong>Quản trị viên</strong>
-          <span>Role admin</span>
         </div>
         <nav class="admin-menu" aria-label="Menu admin">
           <a href="admin-dashboard.html">Dashboard</a>
           <a href="admin-products.html">Sản phẩm</a>
           <a href="admin-orders.html">Đơn hàng</a>
           <a href="admin-users.html">Người dùng</a>
-          <a href="admin-reports.html">Báo cáo</a>
         </nav>
       </aside>
 
@@ -41,8 +39,7 @@
         <div class="section-header">
           <div>
             <span class="section-kicker">Tổng quan</span>
-            <h1>Dashboard quản trị</h1>
-            <p>Theo dõi doanh thu, đơn hàng, người dùng, tồn kho thấp và sản phẩm bán chạy.</p>
+            <h1>Dashboard</h1>
           </div>
         </div>
 
@@ -52,54 +49,79 @@
             <strong data-kpi-revenue>0đ</strong>
           </article>
           <article class="metric-card">
-            <span>Đơn hàng</span>
+            <span>Đơn hợp lệ</span>
             <strong data-kpi-orders>0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Giá trị đơn trung bình</span>
+            <strong data-kpi-average>0đ</strong>
           </article>
           <article class="metric-card">
             <span>Người dùng</span>
             <strong data-kpi-users>0</strong>
           </article>
-          <article class="metric-card">
-            <span>Tồn kho thấp</span>
-            <strong data-kpi-low-stock>0</strong>
-          </article>
         </div>
 
-        <div class="admin-grid wide">
-          <section class="table-panel">
-            <div class="panel-head">
-              <h2>Đơn hàng gần đây</h2>
-              <a class="btn btn-ghost" href="admin-orders.html">Quản lý đơn</a>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Mã đơn</th>
-                    <th>Khách hàng</th>
-                    <th>Tổng tiền</th>
-                    <th>Trạng thái</th>
-                  </tr>
-                </thead>
-                <tbody data-recent-orders></tbody>
-              </table>
-            </div>
-          </section>
+        <div class="dashboard-columns">
+          <div class="dashboard-column dashboard-column-main">
+            <section class="chart-panel correlation-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Tương quan đơn hàng và doanh thu</h2>
+                </div>
+                <div class="report-controls">
+                  <select id="reportMode" aria-label="Kiểu thống kê">
+                    <option value="day">Theo ngày trong tháng</option>
+                    <option value="month">Theo tháng trong năm</option>
+                  </select>
+                  <input id="reportMonth" type="month" aria-label="Tháng thống kê">
+                </div>
+              </div>
+              <div class="chart-legend" aria-hidden="true">
+                <span><i class="legend-revenue"></i>Doanh thu</span>
+                <span><i class="legend-orders"></i>Số đơn</span>
+              </div>
+              <div class="correlation-chart" data-correlation-chart></div>
+            </section>
 
-          <section class="chart-panel">
-            <div class="panel-head">
-              <h2>Sản phẩm bán chạy</h2>
-            </div>
-            <div class="bar-list" data-best-seller-bars></div>
-          </section>
-        </div>
-
-        <section class="chart-panel" style="margin-top: 20px">
-          <div class="panel-head">
-            <h2>Cảnh báo tồn kho</h2>
+            <section class="table-panel">
+              <div class="panel-head">
+                <h2>Đơn hàng gần đây</h2>
+                <a class="btn btn-ghost" href="admin-orders.html">Quản lý đơn</a>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mã đơn</th>
+                      <th>Khách hàng</th>
+                      <th>Tổng tiền</th>
+                      <th>Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody data-recent-orders></tbody>
+                </table>
+              </div>
+            </section>
           </div>
-          <ul class="list-panel" data-low-stock></ul>
-        </section>
+
+          <div class="dashboard-column dashboard-column-side">
+            <section class="chart-panel">
+              <div class="panel-head">
+                <h2>Sản phẩm bán chạy</h2>
+              </div>
+              <ul class="list-panel seller-list" data-best-sellers></ul>
+            </section>
+
+            <section class="chart-panel">
+              <div class="panel-head">
+                <h2>Cảnh báo tồn kho</h2>
+                <strong class="stock-count" data-kpi-low-stock>0</strong>
+              </div>
+              <ul class="list-panel" data-low-stock></ul>
+            </section>
+          </div>
+        </div>
       </section>
     </main>
   </body>

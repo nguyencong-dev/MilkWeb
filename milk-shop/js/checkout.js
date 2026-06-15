@@ -63,6 +63,7 @@
     bestSellers,
     renderMetric,
     renderBarList,
+    installIcons,
   } = window.MilkShop;
 
   function initCheckoutPage() {
@@ -90,7 +91,7 @@
       const shipping = subtotal >= 250000 ? 0 : 18000;
       orderSummary.innerHTML = `
         <div class="summary-panel">
-          <h2>Kiểm tra đơn</h2>
+          <h2 class="summary-title"><span data-icon="shopping-cart"></span>Kiểm tra đơn</h2>
           ${items
             .map(
               (item) => `
@@ -106,6 +107,7 @@
           <div class="summary-total"><span>Tổng cộng</span><strong>${formatMoney(subtotal + shipping)}</strong></div>
         </div>
       `;
+      installIcons(orderSummary);
     }
 
     function toggleCardFields() {

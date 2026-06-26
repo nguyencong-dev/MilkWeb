@@ -4,7 +4,7 @@
   const STORE_KEY = "milkhouse.store.v1";
   const SESSION_KEY = "milkhouse.session.v1";
   const ADMIN_SESSION_KEY = "milkhouse.admin.session.v1";
-  const DATA_VERSION = 8;
+  const DATA_VERSION = 9;
   const PAGE_SIZE = 8;
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -35,6 +35,7 @@
       products: clone(window.MilkShopSeed.products),
       users: clone(window.MilkShopSeed.users),
       orders: clone(window.MilkShopSeed.orders),
+      reviews: clone(window.MilkShopSeed.reviews || []),
       carts: {
         guest: [],
       },
@@ -49,22 +50,18 @@
       return initial;
     }
 
+    let changed = false;
     stored.categories = stored.categories || clone(window.MilkShopSeed.categories);
     stored.orders = stored.orders || [];
+    if (!Array.isArray(stored.reviews)) {
+      stored.reviews = clone(window.MilkShopSeed.reviews || []);
+      changed = true;
+    }
     stored.carts = stored.carts || { guest: [] };
-    let cleanedProductSources = false;
-    stored.products.forEach((product) => {
-      ["sourceName", "sourceUrl", "sourceCheckedAt"].forEach((field) => {
-        if (field in product) {
-          delete product[field];
-          cleanedProductSources = true;
-        }
-      });
-    });
     stored.users.forEach((user) => {
       user.role = user.role || "customer";
     });
-    if (cleanedProductSources) writeJSON(STORE_KEY, stored);
+    if (changed) writeJSON(STORE_KEY, stored);
     return stored;
   }
 
@@ -497,6 +494,7 @@
 
   function renderProductCard(product) {
     const disabled = product.stock <= 0;
+    const summary = reviewSummary(product.id);
     const shortDescription =
       product.description.length > 102 ? `${product.description.slice(0, 102)}...` : product.description;
     return `
@@ -511,6 +509,10 @@
             <span>${escapeHTML(product.brand)}</span>
           </div>
           <h3><a href="product-detail.html?id=${encodeURIComponent(product.id)}">${escapeHTML(product.name)}</a></h3>
+          <div class="product-rating">
+            ${renderStars(summary.average)}
+            <span>${summary.count ? `${summary.average.toFixed(1)} (${summary.count})` : "Chưa có đánh giá"}</span>
+          </div>
           <p>${escapeHTML(shortDescription)}</p>
           <div class="price-row">
             <strong>${formatMoney(product.price)}</strong>
@@ -744,6 +746,88 @@
       .slice(0, limit);
   }
 
+  function productReviews(productId, state = getState()) {
+    return (state.reviews || [])
+      .filter((review) => review.productId === productId)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  }
+
+  function reviewSummary(productId, state = getState()) {
+    const reviews = productReviews(productId, state);
+    const average = reviews.length
+      ? reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / reviews.length
+      : 0;
+    return {
+      average,
+      count: reviews.length,
+    };
+  }
+
+  function purchasedProductIds(userId, state = getState()) {
+    return new Set(
+      paidOrders(state)
+        .filter((order) => order.userId === userId)
+        .flatMap((order) => order.items.map((item) => item.productId)),
+    );
+  }
+
+  function canReviewProduct(productId, user = currentUser(), state = getState()) {
+    if (!user || user.role !== "customer") return false;
+    return purchasedProductIds(user.id, state).has(productId);
+  }
+
+  function reviewOrderForProduct(productId, userId, state = getState()) {
+    return paidOrders(state).find(
+      (order) => order.userId === userId && order.items.some((item) => item.productId === productId),
+    );
+  }
+
+  function submitProductReview(productId, payload) {
+    const user = currentUser();
+    if (!user || user.role !== "customer") {
+      throw new Error("Vui lòng đăng nhập tài khoản khách hàng để đánh giá.");
+    }
+
+    return withState((state) => {
+      if (!productById(productId, state)) throw new Error("Không tìm thấy sản phẩm.");
+      if (!canReviewProduct(productId, user, state)) {
+        throw new Error("Bạn chỉ có thể đánh giá sản phẩm đã mua.");
+      }
+
+      const rating = Math.min(5, Math.max(1, Number(payload.rating || 0)));
+      const content = String(payload.content || "").trim();
+      if (!rating || !content) throw new Error("Vui lòng chọn số sao và nhập nội dung đánh giá.");
+
+      const existing = (state.reviews || []).find((review) => review.productId === productId && review.userId === user.id);
+      const order = reviewOrderForProduct(productId, user.id, state);
+      const review = {
+        id: existing?.id || `rv${Date.now()}`,
+        productId,
+        userId: user.id,
+        customerName: user.name,
+        rating,
+        title: String(payload.title || "").trim(),
+        content,
+        experience: String(payload.experience || "").trim(),
+        orderId: order?.id || "",
+        createdAt: new Date().toISOString(),
+      };
+
+      if (existing) Object.assign(existing, review);
+      else {
+        state.reviews = state.reviews || [];
+        state.reviews.unshift(review);
+      }
+      return review;
+    });
+  }
+
+  function renderStars(rating, label = "") {
+    const score = Math.round(Number(rating || 0));
+    const stars = Array.from({ length: 5 }, (_, index) => (index < score ? "★" : "☆")).join("");
+    return `<span class="review-stars" aria-label="${escapeHTML(label || `${score} trên 5 sao`)}">${stars}</span>`;
+  }
+
   function renderMetric(selector, value) {
     const node = $(selector);
     if (node) node.textContent = value;
@@ -798,6 +882,25 @@
       document.body.insertAdjacentHTML(
         "beforeend",
         `
+          <section class="service-strip" aria-label="Cam kết dịch vụ MilkHouse">
+            <div class="container service-strip-grid">
+              <article>
+                <span class="service-icon">🚚</span>
+                <h2>Giao nhanh trong ngày</h2>
+                <p>Sản phẩm sữa được đóng gói cẩn thận, giao tận nhà tại TP.HCM.</p>
+              </article>
+              <article>
+                <span class="service-icon">🔄</span>
+                <h2>Đổi trả dễ dàng</h2>
+                <p>Hỗ trợ đổi trả trong 7 ngày nếu sản phẩm lỗi, móp méo hoặc sai đơn.</p>
+              </article>
+              <article>
+                <span class="service-icon">🔒</span>
+                <h2>Thanh toán an toàn</h2>
+                <p>Hỗ trợ COD, thẻ Visa/MasterCard và bảo mật thông tin đơn hàng.</p>
+              </article>
+            </div>
+          </section>
           <footer class="site-footer">
             <div class="container footer-grid">
               <section class="footer-brand">
@@ -927,6 +1030,12 @@
     paidOrders,
     orderRevenue,
     bestSellers,
+    productReviews,
+    reviewSummary,
+    purchasedProductIds,
+    canReviewProduct,
+    submitProductReview,
+    renderStars,
     renderMetric,
     renderBarList,
     iconSVG,

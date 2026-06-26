@@ -39,9 +39,19 @@
 }
 
 .order-items div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 14px;
+  align-items: center;
+}
+
+.review-link {
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: var(--surface-soft);
+  color: var(--green-dark);
+  font-size: 0.88rem;
+  font-weight: 800;
 }
 
 @media (max-width: 620px) {
@@ -49,5 +59,9 @@
   .order-foot {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .order-items div {
+    grid-template-columns: 1fr;
   }
 }

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chi tiết sản phẩm | MilkHouse</title>
     <link rel="stylesheet" href="css/base.css?v=9">
-    <link rel="stylesheet" href="css/product-detail.css">
-    <script defer src="js/data.js?v=8"></script>
-    <script defer src="js/base.js?v=9"></script>
-    <script defer src="js/product-detail.js"></script>
+    <link rel="stylesheet" href="css/product-detail.css?v=2">
+    <script defer src="js/data.js?v=10"></script>
+    <script defer src="js/base.js?v=11"></script>
+    <script defer src="js/product-detail.js?v=2"></script>
   </head>
   <body data-page="detail">
     <a class="skip-link" href="#content">Bỏ qua điều hướng</a>
@@ -34,6 +34,28 @@
       <section class="section">
         <div class="container">
           <div class="detail-layout" data-product-detail></div>
+        </div>
+      </section>
+
+      <section id="reviews" class="section compact">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Đánh giá</span>
+              <h2>Khách hàng nói gì về sản phẩm</h2>
+            </div>
+            <div class="review-summary-pill" data-review-summary>Chưa có đánh giá</div>
+          </div>
+          <div class="review-layout">
+            <section class="review-panel">
+              <h3>Viết đánh giá sau khi mua</h3>
+              <div data-review-form></div>
+            </section>
+            <section class="review-panel">
+              <h3>Đánh giá gần đây</h3>
+              <div class="review-list" data-review-list></div>
+            </section>
+          </div>
         </div>
       </section>
 

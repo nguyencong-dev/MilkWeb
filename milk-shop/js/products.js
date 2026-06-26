@@ -56,7 +56,6 @@
     renderPagination,
     filterProducts,
     populateCategorySelect,
-    installPullToRefresh,
     requireRoleAccess,
     paidOrders,
     orderRevenue,
@@ -73,22 +72,30 @@
     const categorySelect = $("#categoryFilter");
     const priceSelect = $("#priceFilter");
     const sortSelect = $("#sortFilter");
+    const toolbar = searchInput?.closest("form");
+    const refreshButton = $("[data-refresh]");
     let page = 1;
 
     populateCategorySelect(categorySelect);
     const params = new URLSearchParams(window.location.search);
     if (params.get("category")) categorySelect.value = params.get("category");
 
+    function readFilters() {
+      return {
+        query: searchInput?.value || "",
+        category: categorySelect?.value || "",
+        price: priceSelect?.value || "",
+        sort: sortSelect?.value || "popular",
+      };
+    }
+
+    let appliedFilters = readFilters();
+
     function render() {
       try {
         showLoading(list, 8);
         setTimeout(() => {
-          const filtered = filterProducts(getState().products, {
-            query: searchInput?.value || "",
-            category: categorySelect?.value || "",
-            price: priceSelect?.value || "",
-            sort: sortSelect?.value || "popular",
-          });
+          const filtered = filterProducts(getState().products, appliedFilters);
           const data = paginate(filtered, page);
           page = data.page;
 
@@ -112,20 +119,30 @@
       }
     }
 
-    [searchInput, categorySelect, priceSelect, sortSelect].forEach((control) => {
-      if (!control) return;
-      control.addEventListener("input", () => {
-        page = 1;
-        render();
+    function applyFilters() {
+      appliedFilters = readFilters();
+      page = 1;
+      render();
+    }
+
+    if (toolbar) {
+      toolbar.addEventListener("submit", (event) => {
+        event.preventDefault();
       });
-      control.addEventListener("change", () => {
-        page = 1;
-        render();
+    }
+
+    if (refreshButton) {
+      refreshButton.addEventListener("click", () => {
+        refreshButton.classList.add("is-loading");
+        setTimeout(() => {
+          applyFilters();
+          refreshButton.classList.remove("is-loading");
+          showToast("Đã áp dụng bộ lọc.");
+        }, 350);
       });
-    });
+    }
 
     bindCartButtons(list);
-    installPullToRefresh(render);
     render();
   }
 

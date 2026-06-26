@@ -97,6 +97,7 @@
                 (item) => `
                 <div>
                   <span>${escapeHTML(item.name)} × ${Number(item.quantity)}</span>
+                  <a class="review-link" href="product-detail.html?id=${encodeURIComponent(item.productId)}#reviews">Đánh giá</a>
                   <strong>${formatMoney(item.price * item.quantity)}</strong>
                 </div>
               `,

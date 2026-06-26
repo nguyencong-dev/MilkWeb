@@ -61,6 +61,9 @@
     paidOrders,
     orderRevenue,
     bestSellers,
+    productReviews,
+    reviewSummary,
+    renderStars,
     renderMetric,
     renderBarList,
   } = window.MilkShop;
@@ -77,7 +80,9 @@
     const imagePreview = $("#adminProductImagePreview");
     const imagePlaceholder = $("[data-image-placeholder]");
     const imageClearButton = $("[data-image-clear]");
+    const reviewPanel = $("[data-admin-review-panel]");
     let pendingImage = "";
+    let selectedReviewProductId = "";
     let page = 1;
 
     populateCategorySelect(categoryInput, false);
@@ -96,6 +101,55 @@
       $("#productId").value = "";
       setImagePreview("");
       if (formTitle) formTitle.textContent = "Thêm sản phẩm";
+    }
+
+    function renderReviewPanel(productId = selectedReviewProductId) {
+      if (!reviewPanel) return;
+      const state = getState();
+      const product = productId ? productById(productId, state) : null;
+      if (!product) {
+        reviewPanel.innerHTML = `
+          <div class="panel-head">
+            <h2>Đánh giá sản phẩm</h2>
+            <span>Chọn “Xem đánh giá” ở bảng sản phẩm để xem chi tiết.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const reviews = productReviews(product.id, state);
+      const summary = reviewSummary(product.id, state);
+      reviewPanel.innerHTML = `
+        <div class="panel-head">
+          <div>
+            <h2>Đánh giá: ${escapeHTML(product.name)}</h2>
+            <p>${summary.count ? `${summary.average.toFixed(1)}/5 từ ${summary.count} đánh giá` : "Sản phẩm chưa có đánh giá"}</p>
+          </div>
+          ${renderStars(summary.average)}
+        </div>
+        <div class="admin-review-list">
+          ${
+            reviews.length
+              ? reviews
+                  .map(
+                    (review) => `
+                    <article>
+                      <div>
+                        <strong>${escapeHTML(review.customerName)}</strong>
+                        <span>${formatDate(review.createdAt)} · Đơn ${escapeHTML(review.orderId || "--")}</span>
+                      </div>
+                      ${renderStars(review.rating)}
+                      ${review.title ? `<h3>${escapeHTML(review.title)}</h3>` : ""}
+                      <p>${escapeHTML(review.content)}</p>
+                      ${review.experience ? `<blockquote>${escapeHTML(review.experience)}</blockquote>` : ""}
+                    </article>
+                  `,
+                  )
+                  .join("")
+              : '<p class="admin-review-empty">Chưa có khách hàng đánh giá sản phẩm này.</p>'
+          }
+        </div>
+      `;
     }
 
     function render() {
@@ -123,7 +177,13 @@
             <td>${Number(product.stock)}</td>
             <td>${Number(product.sold)}</td>
             <td>
+              <button class="review-score-button" type="button" data-view-reviews="${escapeHTML(product.id)}">
+                ${reviewSummary(product.id).count ? `${renderStars(reviewSummary(product.id).average)} ${reviewSummary(product.id).average.toFixed(1)}` : "Chưa có"}
+              </button>
+            </td>
+            <td>
               <button class="table-action" type="button" data-edit-product="${escapeHTML(product.id)}">Sửa</button>
+              <button class="table-action" type="button" data-view-reviews="${escapeHTML(product.id)}">Đánh giá</button>
               <button class="table-action danger" type="button" data-delete-product="${escapeHTML(product.id)}">Xóa</button>
             </td>
           </tr>
@@ -182,6 +242,7 @@
     if (table) {
       table.addEventListener("click", (event) => {
         const editButton = event.target.closest("[data-edit-product]");
+        const reviewButton = event.target.closest("[data-view-reviews]");
         const deleteButton = event.target.closest("[data-delete-product]");
         const state = getState();
         if (editButton) {
@@ -201,12 +262,18 @@
           if (formTitle) formTitle.textContent = "Sửa sản phẩm";
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
+        if (reviewButton) {
+          selectedReviewProductId = reviewButton.dataset.viewReviews;
+          renderReviewPanel(selectedReviewProductId);
+          reviewPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         if (deleteButton) {
           const product = productById(deleteButton.dataset.deleteProduct, state);
           if (!product) return;
           if (!window.confirm(`Xóa sản phẩm "${product.name}"?`)) return;
           withState((store) => {
             store.products = store.products.filter((item) => item.id !== product.id);
+            store.reviews = (store.reviews || []).filter((review) => review.productId !== product.id);
             Object.keys(store.carts).forEach((key) => {
               store.carts[key] = (store.carts[key] || []).filter((item) => item.productId !== product.id);
             });
@@ -252,6 +319,7 @@
     if (resetButton) resetButton.addEventListener("click", resetForm);
     resetForm();
     render();
+    renderReviewPanel();
   }
 
   document.addEventListener("milkshop:ready", initAdminProducts);

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quản lý sản phẩm | MilkHouse Admin</title>
     <link rel="stylesheet" href="css/base.css?v=9">
-    <link rel="stylesheet" href="css/admin-products.css">
-    <script defer src="js/data.js?v=8"></script>
-    <script defer src="js/base.js?v=9"></script>
-    <script defer src="js/admin-products.js"></script>
+    <link rel="stylesheet" href="css/admin-products.css?v=2">
+    <script defer src="js/data.js?v=10"></script>
+    <script defer src="js/base.js?v=11"></script>
+    <script defer src="js/admin-products.js?v=2"></script>
   </head>
   <body class="admin-body" data-page="admin-products" data-role-required="admin" data-admin-protected="true">
     <header class="admin-header">
@@ -120,6 +120,7 @@
                     <th>Giá</th>
                     <th>Tồn</th>
                     <th>Đã bán</th>
+                    <th>Đánh giá</th>
                     <th>Thao tác</th>
                   </tr>
                 </thead>
@@ -129,6 +130,8 @@
             <div data-admin-product-pagination></div>
           </section>
         </div>
+
+        <section class="review-admin-panel" data-admin-review-panel></section>
       </section>
     </main>
   </body>

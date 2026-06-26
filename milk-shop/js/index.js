@@ -69,6 +69,9 @@
     const grid = $("[data-featured-products]");
     const categoryWrap = $("[data-category-tiles]");
     const state = getState();
+    const totalProducts = $("[data-total-products]");
+    if (totalProducts) totalProducts.textContent = String(state.products.length);
+
     if (grid) {
       const featured = state.products
         .slice()
